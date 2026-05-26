@@ -1,0 +1,265 @@
+> Task :compileJava
+> Task :processResources UP-TO-DATE
+> Task :classes
+> Task :resolveMainClassName
+
+> Task :bootRun
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.14)
+
+2026-05-18T19:47:51.371+05:30  INFO 73199 --- [subscription] [           main] c.e.s.SubscriptionApplication            : Starting SubscriptionApplication using Java 21.0.11 with PID 73199 (/Users/padammantry/Downloads/subscription/subscription/build/classes/java/main started by padammantry in /Users/padammantry/Downloads/subscription/subscription)
+2026-05-18T19:47:51.372+05:30  INFO 73199 --- [subscription] [           main] c.e.s.SubscriptionApplication            : No active profile set, falling back to 1 default profile: "default"
+2026-05-18T19:47:51.570+05:30  INFO 73199 --- [subscription] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data MongoDB repositories in DEFAULT mode.
+2026-05-18T19:47:51.591+05:30  INFO 73199 --- [subscription] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 18 ms. Found 3 MongoDB repository interfaces.
+2026-05-18T19:47:51.729+05:30  INFO 73199 --- [subscription] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8082 (http)
+2026-05-18T19:47:51.733+05:30  INFO 73199 --- [subscription] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-05-18T19:47:51.733+05:30  INFO 73199 --- [subscription] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.54]
+2026-05-18T19:47:51.748+05:30  INFO 73199 --- [subscription] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-05-18T19:47:51.749+05:30  INFO 73199 --- [subscription] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 364 ms
+2026-05-18T19:47:51.800+05:30  INFO 73199 --- [subscription] [           main] org.mongodb.driver.cluster               : Adding discovered server 127.0.0.1:27017 to client view of cluster
+2026-05-18T19:47:51.818+05:30  INFO 73199 --- [subscription] [           main] org.mongodb.driver.client                : MongoClient with metadata {"driver": {"name": "mongo-java-driver|sync|spring-boot", "version": "5.5.2"}, "os": {"type": "Darwin", "name": "Mac OS X", "architecture": "aarch64", "version": "26.4"}, "platform": "Java/Eclipse Adoptium/21.0.11+10-LTS"} created with settings MongoClientSettings{readPreference=primary, writeConcern=WriteConcern{w=null, wTimeout=null ms, journal=null}, retryWrites=true, retryReads=true, readConcern=ReadConcern{level=null}, credential=null, transportSettings=null, commandListeners=[], codecRegistry=ProvidersCodecRegistry{codecProviders=[ValueCodecProvider{}, BsonValueCodecProvider{}, DBRefCodecProvider{}, DBObjectCodecProvider{}, DocumentCodecProvider{}, CollectionCodecProvider{}, IterableCodecProvider{}, MapCodecProvider{}, GeoJsonCodecProvider{}, GridFSFileCodecProvider{}, Jsr310CodecProvider{}, JsonObjectCodecProvider{}, BsonCodecProvider{}, EnumCodecProvider{}, com.mongodb.client.model.mql.ExpressionCodecProvider@2574a9e3, com.mongodb.Jep395RecordCodecProvider@18b6d3c1, com.mongodb.KotlinCodecProvider@422ab737]}, loggerSettings=LoggerSettings{maxDocumentLength=1000}, clusterSettings={hosts=[127.0.0.1:27017], srvServiceName=mongodb, mode=MULTIPLE, requiredClusterType=REPLICA_SET, requiredReplicaSetName='rs0', serverSelector='null', clusterListeners='[]', serverSelectionTimeout='30000 ms', localThreshold='15 ms'}, socketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=0, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, heartbeatSocketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=10000, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, connectionPoolSettings=ConnectionPoolSettings{maxSize=100, minSize=0, maxWaitTimeMS=120000, maxConnectionLifeTimeMS=0, maxConnectionIdleTimeMS=0, maintenanceInitialDelayMS=0, maintenanceFrequencyMS=60000, connectionPoolListeners=[], maxConnecting=2}, serverSettings=ServerSettings{heartbeatFrequencyMS=10000, minHeartbeatFrequencyMS=500, serverMonitoringMode=AUTO, serverListeners='[]', serverMonitorListeners='[]'}, sslSettings=SslSettings{enabled=false, invalidHostNameAllowed=false, context=null}, applicationName='null', compressorList=[], uuidRepresentation=JAVA_LEGACY, serverApi=null, autoEncryptionSettings=null, dnsClient=null, inetAddressResolver=null, contextProvider=null, timeoutMS=null}
+2026-05-18T19:47:51.829+05:30  INFO 73199 --- [subscription] [127.0.0.1:27017] org.mongodb.driver.cluster               : Monitor thread successfully connected to server with description ServerDescription{address=127.0.0.1:27017, type=REPLICA_SET_PRIMARY, cryptd=false, state=CONNECTED, ok=true, minWireVersion=0, maxWireVersion=21, maxDocumentSize=16777216, logicalSessionTimeoutMinutes=30, roundTripTimeNanos=8115416, minRoundTripTimeNanos=0, setName='rs0', canonicalAddress=localhost:27017, hosts=[localhost:27017], passives=[], arbiters=[], primary='localhost:27017', tagSet=TagSet{[]}, electionId=7fffffff0000000000000001, setVersion=1, topologyVersion=TopologyVersion{processId=6a0b17babd486174adda641f, counter=6}, lastWriteDate=Mon May 18 19:47:42 IST 2026, lastUpdateTimeNanos=138184405241875}
+2026-05-18T19:47:51.829+05:30  INFO 73199 --- [subscription] [127.0.0.1:27017] org.mongodb.driver.cluster               : Adding discovered server localhost:27017 to client view of cluster
+2026-05-18T19:47:51.830+05:30  INFO 73199 --- [subscription] [127.0.0.1:27017] org.mongodb.driver.cluster               : Server 127.0.0.1:27017 is no longer a member of the replica set.  Removing from client view of cluster.
+2026-05-18T19:47:51.832+05:30  INFO 73199 --- [subscription] [127.0.0.1:27017] org.mongodb.driver.cluster               : Discovered replica set primary 127.0.0.1:27017 with max election id 7fffffff0000000000000001 and max set version 1
+2026-05-18T19:47:51.834+05:30  INFO 73199 --- [subscription] [localhost:27017] org.mongodb.driver.cluster               : Monitor thread successfully connected to server with description ServerDescription{address=localhost:27017, type=REPLICA_SET_PRIMARY, cryptd=false, state=CONNECTED, ok=true, minWireVersion=0, maxWireVersion=21, maxDocumentSize=16777216, logicalSessionTimeoutMinutes=30, roundTripTimeNanos=1752666, minRoundTripTimeNanos=0, setName='rs0', canonicalAddress=localhost:27017, hosts=[localhost:27017], passives=[], arbiters=[], primary='localhost:27017', tagSet=TagSet{[]}, electionId=7fffffff0000000000000001, setVersion=1, topologyVersion=TopologyVersion{processId=6a0b17babd486174adda641f, counter=6}, lastWriteDate=Mon May 18 19:47:42 IST 2026, lastUpdateTimeNanos=138184410954833}
+2026-05-18T19:47:51.834+05:30  INFO 73199 --- [subscription] [localhost:27017] org.mongodb.driver.cluster               : Discovered replica set primary localhost:27017 with max election id 7fffffff0000000000000001 and max set version 1
+2026-05-18T19:47:52.082+05:30  INFO 73199 --- [subscription] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8082 (http) with context path '/'
+2026-05-18T19:47:52.095+05:30  INFO 73199 --- [subscription] [           main] o.a.k.clients.consumer.ConsumerConfig    : ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:9092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-billing-group-1
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = billing-group
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.springframework.kafka.support.serializer.JsonDeserializer
+
+2026-05-18T19:47:52.109+05:30  INFO 73199 --- [subscription] [           main] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-05-18T19:47:52.154+05:30  INFO 73199 --- [subscription] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 3.9.2
+2026-05-18T19:47:52.155+05:30  INFO 73199 --- [subscription] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 5e9866f43ab8e7e4
+2026-05-18T19:47:52.155+05:30  INFO 73199 --- [subscription] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1779113872154
+2026-05-18T19:47:52.156+05:30  INFO 73199 --- [subscription] [           main] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-billing-group-1, groupId=billing-group] Subscribed to topic(s): subscription-billing-topic
+2026-05-18T19:47:52.161+05:30  INFO 73199 --- [subscription] [           main] c.e.s.SubscriptionApplication            : Started SubscriptionApplication in 0.932 seconds (process running for 1.042)
+2026-05-18T19:47:52.292+05:30  INFO 73199 --- [subscription] [ntainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-billing-group-1, groupId=billing-group] Cluster ID: 0tndG6J_QwCOyAYVuCU-XA
+2026-05-18T19:47:52.293+05:30  INFO 73199 --- [subscription] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-billing-group-1, groupId=billing-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null)
+2026-05-18T19:47:52.293+05:30  INFO 73199 --- [subscription] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-billing-group-1, groupId=billing-group] (Re-)joining group
+2026-05-18T19:47:52.301+05:30  INFO 73199 --- [subscription] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-billing-group-1, groupId=billing-group] Request joining group due to: need to re-join with the given member-id: consumer-billing-group-1-f09b11a8-5a58-46b5-acde-a75d3097d07b
+2026-05-18T19:47:52.301+05:30  INFO 73199 --- [subscription] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-billing-group-1, groupId=billing-group] (Re-)joining group
+2026-05-18T19:47:55.313+05:30  INFO 73199 --- [subscription] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-billing-group-1, groupId=billing-group] Successfully joined group with generation Generation{generationId=5, memberId='consumer-billing-group-1-f09b11a8-5a58-46b5-acde-a75d3097d07b', protocol='range'}
+2026-05-18T19:47:55.315+05:30  INFO 73199 --- [subscription] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-billing-group-1, groupId=billing-group] Finished assignment for group at generation 5: {consumer-billing-group-1-f09b11a8-5a58-46b5-acde-a75d3097d07b=Assignment(partitions=[subscription-billing-topic-0])}
+2026-05-18T19:47:55.325+05:30  INFO 73199 --- [subscription] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-billing-group-1, groupId=billing-group] Successfully synced group in generation Generation{generationId=5, memberId='consumer-billing-group-1-f09b11a8-5a58-46b5-acde-a75d3097d07b', protocol='range'}
+2026-05-18T19:47:55.325+05:30  INFO 73199 --- [subscription] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-billing-group-1, groupId=billing-group] Notifying assignor about the new Assignment(partitions=[subscription-billing-topic-0])
+2026-05-18T19:47:55.327+05:30  INFO 73199 --- [subscription] [ntainer#0-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-billing-group-1, groupId=billing-group] Adding newly assigned partitions: subscription-billing-topic-0
+2026-05-18T19:47:55.331+05:30  INFO 73199 --- [subscription] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition subscription-billing-topic-0 to the committed offset FetchPosition{offset=2, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null)], epoch=0}}
+2026-05-18T19:47:55.332+05:30  INFO 73199 --- [subscription] [ntainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : billing-group: partitions assigned: [subscription-billing-topic-0]
+2026-05-18T19:49:00.018+05:30  INFO 73199 --- [subscription] [   scheduling-1] c.e.s.scheduler.BillingScheduler         : Billing scheduler started
+2026-05-18T19:49:00.087+05:30  INFO 73199 --- [subscription] [   scheduling-1] o.a.k.clients.producer.ProducerConfig    : ProducerConfig values: 
+	acks = -1
+	auto.include.jmx.reporter = true
+	batch.size = 16384
+	bootstrap.servers = [localhost:9092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = subscription-producer-1
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 0
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transactional.id = null
+	value.serializer = class org.springframework.kafka.support.serializer.JsonSerializer
+
+2026-05-18T19:49:00.088+05:30  INFO 73199 --- [subscription] [   scheduling-1] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-05-18T19:49:00.094+05:30  INFO 73199 --- [subscription] [   scheduling-1] o.a.k.clients.producer.KafkaProducer     : [Producer clientId=subscription-producer-1] Instantiated an idempotent producer.
+2026-05-18T19:49:00.099+05:30  INFO 73199 --- [subscription] [   scheduling-1] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 3.9.2
+2026-05-18T19:49:00.099+05:30  INFO 73199 --- [subscription] [   scheduling-1] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 5e9866f43ab8e7e4
+2026-05-18T19:49:00.099+05:30  INFO 73199 --- [subscription] [   scheduling-1] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1779113940099
+2026-05-18T19:49:00.108+05:30  INFO 73199 --- [subscription] [tion-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=subscription-producer-1] Cluster ID: 0tndG6J_QwCOyAYVuCU-XA
+2026-05-18T19:49:00.109+05:30  INFO 73199 --- [subscription] [tion-producer-1] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=subscription-producer-1] ProducerId set to 2 with epoch 0
+2026-05-18T19:49:00.118+05:30  INFO 73199 --- [subscription] [   scheduling-1] c.e.s.kafka.producer.BillingProducer     : Billing event published : BillingEvent(userId=USER01, subscriptionId=SUB_USER01, amount=10, dueDate=2026-05-18)
+2026-05-18T19:49:00.118+05:30  INFO 73199 --- [subscription] [   scheduling-1] c.e.s.scheduler.BillingScheduler         : Billing event sent for userId : USER01
+2026-05-18T19:49:00.118+05:30  INFO 73199 --- [subscription] [   scheduling-1] c.e.s.scheduler.BillingScheduler         : Billing scheduler completed
+2026-05-18T19:49:00.144+05:30  INFO 73199 --- [subscription] [ntainer#0-0-C-1] c.e.s.kafka.consumer.BillingConsumer     : Received billing event : BillingEvent(userId=USER01, subscriptionId=SUB_USER01, amount=10, dueDate=2026-05-18)
+2026-05-18T19:49:00.163+05:30  INFO 73199 --- [subscription] [ntainer#0-0-C-1] c.e.s.kafka.consumer.BillingConsumer     : Bill updated successfully for userId : USER01
+2026-05-18T19:49:42.728+05:30  INFO 73199 --- [subscription] [nio-8082-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-18T19:49:42.728+05:30  INFO 73199 --- [subscription] [nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-05-18T19:49:42.733+05:30  INFO 73199 --- [subscription] [nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 4 ms

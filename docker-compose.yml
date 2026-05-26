@@ -1,0 +1,141 @@
+services:
+
+  mongoprishu:
+    image: 700305704807.dkr.ecr.ap-south-1.amazonaws.com/mongo-custom:v1
+    container_name: mongoprishu
+
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD}
+
+
+    networks:
+      - backend-network
+
+    command:
+      - mongod
+      - --replSet
+      - rs0
+      - --bind_ip_all
+      - --keyFile
+      - /etc/mongo-keyfile
+
+    volumes:
+      - mongo-data:/data/db
+
+  mongo-init-replica:
+    image: mongo:7.0
+
+    depends_on:
+      - mongoprishu
+
+    restart: on-failure
+
+    networks:
+      - backend-network
+
+    entrypoint: >
+      bash -c "
+      sleep 30 &&
+      mongosh --host mongoprishu:27017
+      -u ${MONGO_USERNAME}
+      -p ${MONGO_PASSWORD}
+      --authenticationDatabase admin
+      --eval
+      '
+      rs.initiate({
+        _id: \"rs0\",
+        members: [
+          { _id: 0, host: \"mongoprishu:27017\" }
+        ]
+      })
+      '
+      "
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.4.0
+
+    container_name: zookeeper
+
+    restart: always
+
+    networks:
+      - backend-network
+
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+
+
+
+  kafka:
+    image: confluentinc/cp-kafka:7.4.0
+
+    container_name: kafka
+
+    depends_on:
+      - zookeeper
+
+    restart: always
+
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+
+
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+
+    networks:
+      - backend-network
+
+    environment:
+      KAFKA_BROKER_ID: 1
+
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092
+
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+
+
+  sub-app:
+    image: 700305704807.dkr.ecr.ap-south-1.amazonaws.com/subscription-app:v3
+    container_name: subscription-app
+
+    restart: always
+
+    networks:
+      - backend-network
+
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    depends_on:
+      - mongoprishu
+      - kafka
+
+    ports:
+      - "8084:8084"
+
+    environment:
+      SPRING_DATA_MONGODB_URI: mongodb://${MONGO_USERNAME}:${MONGO_PASSWORD}@mongoprishu:27017/subscription_db?authSource=admin&replicaSet=rs0
+
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+
+networks:
+  backend-network:
+
+volumes:
+  mongo-data:
+  kafka-data:
