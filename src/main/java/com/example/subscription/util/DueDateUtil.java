@@ -6,24 +6,14 @@ import java.time.LocalDate;
 
 public class DueDateUtil {
 
-    public static LocalDate calculateNextDueDate(
-            SubscriptionType subscriptionType) {
+    private DueDateUtil() {}
 
-        LocalDate today = LocalDate.now();
-
-        return switch (subscriptionType) {
-
-            case DAILY ->
-                    today.plusDays(1);
-
-            case WEEKLY ->
-                    today.plusWeeks(1);
-
-            case QUARTERLY ->
-                    today.plusMonths(3);
-
-            case ANNUALLY ->
-                    today.plusYears(1);
+    public static LocalDate calculateNextDueDate(SubscriptionType type) {
+        return switch (type) {
+            case DAILY -> LocalDate.now().plusDays(1);
+            case WEEKLY -> LocalDate.now().plusWeeks(1);
+            case QUARTERLY -> LocalDate.now().plusMonths(3);
+            case ANNUALLY -> LocalDate.now().plusYears(1);
         };
     }
 }

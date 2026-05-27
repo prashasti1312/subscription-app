@@ -1,9 +1,8 @@
 services:
 
   mongoprishu:
-    image: 700305704807.dkr.ecr.ap-south-1.amazonaws.com/mongo-custom:v1
+    image: 700305704807.dkr.ecr.ap-south-1.amazonaws.com/mongo-custom:v2  
     container_name: mongoprishu
-
     restart: always
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_USERNAME}
@@ -106,9 +105,8 @@ services:
 
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
 
-
   sub-app:
-    image: 700305704807.dkr.ecr.ap-south-1.amazonaws.com/subscription-app:v3
+    image: 700305704807.dkr.ecr.ap-south-1.amazonaws.com/subscription-app:v4
     container_name: subscription-app
 
     restart: always

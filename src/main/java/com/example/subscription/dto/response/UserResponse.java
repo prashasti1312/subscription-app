@@ -1,7 +1,5 @@
 package com.example.subscription.dto.response;
 
-import com.example.subscription.enums.BillStatus;
-
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -13,17 +11,13 @@ import java.time.LocalDateTime;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class BillResponse {
-
-    private String billId;
+public class UserResponse {
 
     private String userId;
 
-    private Integer totalAmount;
+    private String userName;
 
-    private BillStatus status;
+    private String userPhone;
 
     private LocalDateTime createdAt;
-
-    private LocalDateTime updatedAt;
 }

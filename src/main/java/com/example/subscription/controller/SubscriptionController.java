@@ -1,81 +1,85 @@
 package com.example.subscription.controller;
 
-import com.example.subscription.dto.request.CreateSubscriptionRequest;
+import com.example.subscription.dto.request.CreateUserRequest;
 import com.example.subscription.dto.request.PaymentRequest;
-import com.example.subscription.dto.request.UpdateSubscriptionRequest;
-import com.example.subscription.entity.BillEntity;
-import com.example.subscription.entity.SubscriptionEntity;
+import com.example.subscription.dto.response.PaymentResponse;
+import com.example.subscription.dto.response.SubscriptionResponse;
+import com.example.subscription.dto.response.UserResponse;
 import com.example.subscription.service.SubscriptionService;
 
 import jakarta.validation.Valid;
 
 import lombok.RequiredArgsConstructor;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/subscription")
+@RequestMapping("/api")
 @RequiredArgsConstructor
 public class SubscriptionController {
 
     private final SubscriptionService subscriptionService;
 
-    @PostMapping("/create")
-    public ResponseEntity<String> createSubscription(
-            @Valid @RequestBody
-            CreateSubscriptionRequest request) {
 
-        return ResponseEntity.ok(
-                subscriptionService.createSubscription(request));
+    @PostMapping("/user")
+    public ResponseEntity<UserResponse> createUser(
+            @Valid @RequestBody CreateUserRequest request) {
+
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(subscriptionService.createUser(request));
     }
 
-    @GetMapping("/{userId}")
-    public ResponseEntity<SubscriptionEntity> getSubscription(
+
+    @GetMapping("/user/{userId}")
+    public ResponseEntity<UserResponse> getUser(
             @PathVariable String userId) {
 
-        return ResponseEntity.ok(
-                subscriptionService.getSubscription(userId));
+        return ResponseEntity.ok(subscriptionService.getUser(userId));
     }
 
-    @PatchMapping("/{userId}")
-    public ResponseEntity<String> updateSubscription(
-            @PathVariable String userId,
 
-            @Valid @RequestBody
-            UpdateSubscriptionRequest request) {
-
-        return ResponseEntity.ok(
-                subscriptionService
-                        .updateSubscription(userId, request));
-    }
-
-    @DeleteMapping("/{userId}")
-    public ResponseEntity<String> deleteSubscription(
+    @DeleteMapping("/user/{userId}")
+    public ResponseEntity<String> deleteUser(
             @PathVariable String userId) {
 
-        return ResponseEntity.ok(
-                subscriptionService
-                        .deleteSubscription(userId));
+        return ResponseEntity.ok(subscriptionService.deleteUser(userId));
     }
 
-    @GetMapping("/bill/{userId}")
-    public ResponseEntity<BillEntity> getBill(
+
+    @GetMapping("/subscription/{userId}")
+    public ResponseEntity<SubscriptionResponse> getSubscription(
             @PathVariable String userId) {
 
-        return ResponseEntity.ok(
-                subscriptionService.getBill(userId));
+        return ResponseEntity.ok(subscriptionService.getSubscription(userId));
     }
+
+
+    @PatchMapping("/subscription/{userId}/deactivate")
+    public ResponseEntity<String> deactivateSubscription(
+            @PathVariable String userId) {
+
+        return ResponseEntity.ok(subscriptionService.deactivateSubscription(userId));
+    }
+
 
     @PostMapping("/payment/{userId}")
-    public ResponseEntity<String> makePayment(
+    public ResponseEntity<PaymentResponse> makePayment(
             @PathVariable String userId,
+            @Valid @RequestBody PaymentRequest request) {
 
-            @Valid @RequestBody
-            PaymentRequest request) {
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(subscriptionService.makePayment(userId, request));
+    }
 
-        return ResponseEntity.ok(
-                subscriptionService
-                        .makePayment(userId, request));
+    
+    @GetMapping("/payment/{userId}")
+    public ResponseEntity<PaymentResponse> getLastPayment(
+            @PathVariable String userId) {
+
+        return ResponseEntity.ok(subscriptionService.getLastPayment(userId));
     }
 }

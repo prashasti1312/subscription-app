@@ -13,22 +13,14 @@ import org.springframework.stereotype.Service;
 @Slf4j
 public class BillingProducer {
 
-    private static final String TOPIC =
-            "subscription-billing-topic";
+    private static final String TOPIC = "subscription-billing-topic";
 
-    private final KafkaTemplate<String, BillingEvent>
-            kafkaTemplate;
+    private final KafkaTemplate<String, BillingEvent> kafkaTemplate;
 
-    public void sendBillingEvent(
-            BillingEvent event) {
+    public void sendBillingEvent(BillingEvent event) {
 
-        kafkaTemplate.send(
-                TOPIC,
-                event.getUserId(),
-                event);
+        kafkaTemplate.send(TOPIC, event.getUserId(), event);
 
-        log.info(
-                "Billing event published : {}",
-                event);
+        log.info("Billing event published : {}", event);
     }
 }

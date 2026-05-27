@@ -1,17 +1,19 @@
 package com.example.subscription.service;
 
-import com.example.subscription.dto.request.CreateSubscriptionRequest;
+import com.example.subscription.dto.request.CreateUserRequest;
 import com.example.subscription.dto.request.PaymentRequest;
-import com.example.subscription.dto.request.UpdateSubscriptionRequest;
-import com.example.subscription.entity.BillEntity;
+import com.example.subscription.dto.response.PaymentResponse;
+import com.example.subscription.dto.response.SubscriptionResponse;
+import com.example.subscription.dto.response.UserResponse;
+import com.example.subscription.entity.PaymentEntity;
 import com.example.subscription.entity.SubscriptionEntity;
 import com.example.subscription.entity.UserEntity;
-import com.example.subscription.enums.BillStatus;
+import com.example.subscription.enums.PaymentStatus;
 import com.example.subscription.enums.SubscriptionStatus;
 import com.example.subscription.exception.BadRequestException;
 import com.example.subscription.exception.DuplicateResourceException;
 import com.example.subscription.exception.ResourceNotFoundException;
-import com.example.subscription.repository.BillRepository;
+import com.example.subscription.repository.PaymentRepository;
 import com.example.subscription.repository.SubscriptionRepository;
 import com.example.subscription.repository.UserRepository;
 import com.example.subscription.util.DueDateUtil;
@@ -22,8 +24,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -33,27 +35,20 @@ public class SubscriptionService {
 
     private final SubscriptionRepository subscriptionRepository;
 
-    private final BillRepository billRepository;
+    private final PaymentRepository paymentRepository;
 
 
     @Transactional
-    public String createSubscription(
-            CreateSubscriptionRequest request) {
+    public UserResponse createUser(CreateUserRequest request) {
 
         if (userRepository.existsById(request.getUserId())) {
             throw new DuplicateResourceException("User ID already exists");
         }
 
-        userRepository.findByUserPhone(
-                        request.getUserPhone())
-                .ifPresent(user -> {
-
-                    if (!user.getUserId()
-                            .equals(request.getUserId())) {
-
-                        throw new DuplicateResourceException(
-                                "Phone number already linked with another user");
-                    }
+        userRepository.findByUserPhone(request.getUserPhone())
+                .ifPresent(existing -> {
+                    throw new DuplicateResourceException(
+                            "Phone number already linked with another user");
                 });
 
         UserEntity user = UserEntity.builder()
@@ -65,174 +60,177 @@ public class SubscriptionService {
 
         userRepository.save(user);
 
-        int amount =
-                SubscriptionAmountUtil.getAmount(
-                        request.getSubscriptionType());
-
-        SubscriptionEntity subscription =
-                SubscriptionEntity.builder()
-                        .subscriptionId(
-                                "SUB_" + request.getUserId())
-                        .userId(request.getUserId())
-                        .subscriptionType(
-                                request.getSubscriptionType())
-                        .subscriptionAmount(amount)
-                        .subscriptionStatus(
-                                SubscriptionStatus.ACTIVE)
-                        .nextDueDate(
-                                DueDateUtil.calculateNextDueDate(
-                                        request.getSubscriptionType()))
-                        .createdAt(LocalDateTime.now())
-                        .updatedAt(LocalDateTime.now())
-                        .build();
-
-        subscriptionRepository.save(subscription);
-
-        BillEntity bill = BillEntity.builder()
-                .billId("BILL_" + request.getUserId())
-                .userId(request.getUserId())
-                .totalAmount(0)
-                .status(BillStatus.COMPLETED)
-                .createdAt(LocalDateTime.now())
-                .updatedAt(LocalDateTime.now())
-                .build();
-
-        billRepository.save(bill);
-
-        return "Subscription created successfully";
+        return toUserResponse(user);
     }
 
 
-    public SubscriptionEntity getSubscription(
-            String userId) {
+    public UserResponse getUser(String userId) {
 
-        SubscriptionEntity subscription =
-                subscriptionRepository
-                        .findByUserId(userId)
-                        .orElseThrow(() ->
-                                new ResourceNotFoundException(
-                                        "Subscription not found"));
-
-        if (subscription.getSubscriptionStatus()
-                != SubscriptionStatus.ACTIVE) {
-
-            throw new BadRequestException(
-                    "Subscription is deactivated");
-        }
-
-        return subscription;
-    }
-
-
-    @Transactional
-    public String updateSubscription(
-            String userId,
-            UpdateSubscriptionRequest request) {
-
-        BillEntity bill =
-                billRepository.findByUserId(userId)
-                        .orElseThrow(() ->
-                                new ResourceNotFoundException(
-                                        "Bill not found"));
-
-        if (bill.getTotalAmount() > 0) {
-
-            throw new BadRequestException(
-                    "Pending bill exists");
-        }
-
-        SubscriptionEntity subscription =
-                subscriptionRepository
-                        .findByUserId(userId)
-                        .orElseThrow(() ->
-                                new ResourceNotFoundException(
-                                        "Subscription not found"));
-
-        subscription.setSubscriptionType(
-                request.getSubscriptionType());
-
-        subscription.setSubscriptionAmount(
-                SubscriptionAmountUtil.getAmount(
-                        request.getSubscriptionType()));
-
-        subscription.setNextDueDate(
-                DueDateUtil.calculateNextDueDate(
-                        request.getSubscriptionType()));
-        subscription.setSubscriptionStatus(SubscriptionStatus.ACTIVE);
-        subscription.setUpdatedAt(
-                LocalDateTime.now());
-
-        subscriptionRepository.save(subscription);
-
-        return "Subscription updated successfully";
-    }
-
-
-    @Transactional
-    public String deleteSubscription(String userId) {
-
-        BillEntity bill = billRepository.findByUserId(userId)
+        UserEntity user = userRepository.findById(userId)
                 .orElseThrow(() ->
                         new ResourceNotFoundException(
-                                "Subscription not found"));
+                                "User not found for userId: " + userId));
 
-        if (bill.getTotalAmount() > 0) {
-            throw new BadRequestException("First pay bill");
+        return toUserResponse(user);
+    }
+
+
+    public SubscriptionResponse getSubscription(String userId) {
+
+        userRepository.findById(userId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "User not found for userId: " + userId));
+
+        SubscriptionEntity subscription = subscriptionRepository
+                .findByUserId(userId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "No subscription found for userId: " + userId));
+
+        return toSubscriptionResponse(subscription);
+    }
+
+
+    @Transactional
+    public PaymentResponse makePayment(String userId, PaymentRequest request) {
+
+        userRepository.findById(userId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "User not found for userId: " + userId));
+
+        if (!Boolean.TRUE.equals(request.getIsPaymentDone())) {
+            throw new BadRequestException("Payment was not confirmed. Set isPaymentDone to true.");
         }
 
-        SubscriptionEntity subscription =
-                subscriptionRepository
-                        .findByUserId(userId)
-                        .orElseThrow(() ->
-                                new ResourceNotFoundException(
-                                        "Subscription not found"));
+        int amount = SubscriptionAmountUtil.getAmount(request.getSubscriptionType());
 
-        subscription.setSubscriptionStatus(
-                SubscriptionStatus.DEACTIVE);
+        // Create payment record
+        PaymentEntity payment = PaymentEntity.builder()
+                .paymentId(UUID.randomUUID().toString())
+                .userId(userId)
+                .subscriptionType(request.getSubscriptionType())
+                .amount(amount)
+                .status(PaymentStatus.SUCCESS)
+                .paidAt(LocalDateTime.now())
+                .build();
 
-        subscription.setUpdatedAt(
-                LocalDateTime.now());
+        paymentRepository.save(payment);
 
+        // Create or update subscription
+        SubscriptionEntity subscription = subscriptionRepository
+                .findByUserId(userId)
+                .orElse(SubscriptionEntity.builder()
+                        .subscriptionId("SUB_" + userId)
+                        .userId(userId)
+                        .createdAt(LocalDateTime.now())
+                        .build());
+
+        subscription.setSubscriptionType(request.getSubscriptionType());
+        subscription.setSubscriptionAmount(amount);
+        subscription.setSubscriptionStatus(SubscriptionStatus.ACTIVE);
+        subscription.setNextDueDate(
+                DueDateUtil.calculateNextDueDate(request.getSubscriptionType()));
+        subscription.setUpdatedAt(LocalDateTime.now());
+
+        subscriptionRepository.save(subscription);
+
+        return toPaymentResponse(payment);
+    }
+
+
+    public PaymentResponse getLastPayment(String userId) {
+
+        userRepository.findById(userId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "User not found for userId: " + userId));
+
+        PaymentEntity payment = paymentRepository
+                .findTopByUserIdOrderByPaidAtDesc(userId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "No payment found for userId: " + userId));
+
+        return toPaymentResponse(payment);
+    }
+
+
+    @Transactional
+    public String deactivateSubscription(String userId) {
+
+        userRepository.findById(userId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "User not found for userId: " + userId));
+
+        SubscriptionEntity subscription = subscriptionRepository
+                .findByUserId(userId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "No subscription found for userId: " + userId));
+
+        if (subscription.getSubscriptionStatus() == SubscriptionStatus.DEACTIVE) {
+            throw new BadRequestException("Subscription is already deactivated.");
+        }
+
+        subscription.setSubscriptionStatus(SubscriptionStatus.DEACTIVE);
+        subscription.setUpdatedAt(LocalDateTime.now());
         subscriptionRepository.save(subscription);
 
         return "Subscription deactivated successfully";
     }
 
-    public BillEntity getBill(String userId) {
 
-        return billRepository
-                .findByUserId(userId)
+    @Transactional
+    public String deleteUser(String userId) {
+
+        userRepository.findById(userId)
                 .orElseThrow(() ->
                         new ResourceNotFoundException(
-                                "Bill not found"));
+                                "User not found for userId: " + userId));
+
+        subscriptionRepository.deleteByUserId(userId);
+        paymentRepository.deleteByUserId(userId);
+        userRepository.deleteById(userId);
+
+        return "User and all associated data deleted successfully";
     }
 
 
-    @Transactional
-    public String makePayment(
-            String userId,
-            PaymentRequest request) {
+    // ─── Mappers ────────────────────────────────────────────────────────────
 
-        BillEntity bill =
-                billRepository
-                        .findByUserId(userId)
-                        .orElseThrow(() ->
-                                new ResourceNotFoundException(
-                                        "Bill not found"));
+    private UserResponse toUserResponse(UserEntity user) {
+        return UserResponse.builder()
+                .userId(user.getUserId())
+                .userName(user.getUserName())
+                .userPhone(user.getUserPhone())
+                .createdAt(user.getCreatedAt())
+                .build();
+    }
 
-        if (Boolean.TRUE.equals(
-                request.getIsPaymentDone())) {
+    private SubscriptionResponse toSubscriptionResponse(SubscriptionEntity s) {
+        return SubscriptionResponse.builder()
+                .subscriptionId(s.getSubscriptionId())
+                .userId(s.getUserId())
+                .subscriptionType(s.getSubscriptionType())
+                .subscriptionAmount(s.getSubscriptionAmount())
+                .subscriptionStatus(s.getSubscriptionStatus())
+                .nextDueDate(s.getNextDueDate())
+                .createdAt(s.getCreatedAt())
+                .updatedAt(s.getUpdatedAt())
+                .build();
+    }
 
-            bill.setStatus(BillStatus.COMPLETED);
-
-            bill.setTotalAmount(0);
-
-            bill.setUpdatedAt(
-                    LocalDateTime.now());
-
-            billRepository.save(bill);
-        }
-
-        return "Payment successful";
+    private PaymentResponse toPaymentResponse(PaymentEntity p) {
+        return PaymentResponse.builder()
+                .paymentId(p.getPaymentId())
+                .userId(p.getUserId())
+                .subscriptionType(p.getSubscriptionType())
+                .amount(p.getAmount())
+                .status(p.getStatus())
+                .paidAt(p.getPaidAt())
+                .build();
     }
 }

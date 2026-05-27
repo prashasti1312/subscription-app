@@ -1,6 +1,7 @@
 package com.example.subscription.entity;
 
-import com.example.subscription.enums.BillStatus;
+import com.example.subscription.enums.PaymentStatus;
+import com.example.subscription.enums.SubscriptionType;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -17,18 +18,14 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 @Document(collection = "bills")
-public class BillEntity {
+public class PaymentEntity {
 
     @Id
-    private String billId;
-
+    private String paymentId;
     private String userId;
+    private SubscriptionType subscriptionType;
+    private Integer amount;
+    private PaymentStatus status;
+    private LocalDateTime paidAt;
 
-    private Integer totalAmount;
-
-    private BillStatus status;
-
-    private LocalDateTime createdAt;
-
-    private LocalDateTime updatedAt;
 }

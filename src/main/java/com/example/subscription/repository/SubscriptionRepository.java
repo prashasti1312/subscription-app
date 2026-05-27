@@ -11,16 +11,13 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface SubscriptionRepository
-        extends MongoRepository<SubscriptionEntity, String> {
+public interface SubscriptionRepository extends MongoRepository<SubscriptionEntity, String> {
 
-   
-    Optional<SubscriptionEntity> findByUserId(
-            String userId);
+    Optional<SubscriptionEntity> findByUserId(String userId);
 
-    
-    List<SubscriptionEntity>
-    findBySubscriptionStatusAndNextDueDate(
+    List<SubscriptionEntity> findBySubscriptionStatusAndNextDueDate(
             SubscriptionStatus subscriptionStatus,
             LocalDate nextDueDate);
+
+    void deleteByUserId(String userId);
 }
